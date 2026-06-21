@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>百家乐 · 专题说明页</title>
+    <style>
+        /* ── 基础重置与极简基调 ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", sans-serif;
+            background: #fafafa;
+            color: #1e1e1e;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 整体容器：窄幅留白 ── */
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ── Hero 横幅 ── */
+        .hero {
+            padding: 5rem 0 3rem;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 2.8rem;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 550;
+            letter-spacing: -0.02em;
+            color: #111;
+            margin-bottom: 0.4rem;
+        }
+
+        .hero .sub {
+            font-size: 1.05rem;
+            color: #6b7280;
+            font-weight: 400;
+            margin-top: 0.4rem;
+            letter-spacing: 0.3px;
+        }
+
+        .hero .divider {
+            width: 48px;
+            height: 2px;
+            background: #d1d5db;
+            margin: 1.4rem auto 0;
+        }
+
+        /* ── 正文排版 ── */
+        section {
+            margin-bottom: 3.2rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 540;
+            letter-spacing: -0.01em;
+            margin-bottom: 1.4rem;
+            border-left: 4px solid #9ca3af;
+            padding-left: 1rem;
+            color: #1f2937;
+        }
+
+        p {
+            margin-bottom: 1.4rem;
+            font-size: 1rem;
+            color: #2d2d2d;
+        }
+
+        p + p {
+            margin-top: -0.4rem;
+        }
+
+        a {
+            color: #1f2937;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            text-decoration-color: #cbd5e1;
+            transition: color 0.15s, text-decoration-color 0.15s;
+        }
+
+        a:hover {
+            color: #111;
+            text-decoration-color: #9ca3af;
+        }
+
+        /* ── 卡片式对照块（区别于常规段落） ── */
+        .card-note {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 1.8rem 2rem;
+            margin: 2.2rem 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+        }
+
+        .card-note p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-note .label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #9ca3af;
+            border: 1px solid #e0e2e6;
+            padding: 0.1rem 0.8rem;
+            border-radius: 30px;
+            margin-bottom: 1rem;
+        }
+
+        /* ── 场景摘要 ── */
+        .scene-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .scene-item {
+            flex: 1 1 180px;
+            background: #f6f7f8;
+            border-radius: 24px;
+            padding: 1.6rem 1.2rem 1.4rem;
+            transition: background 0.2s;
+        }
+
+        .scene-item:hover {
+            background: #eeeff1;
+        }
+
+        .scene-item .emoji {
+            font-size: 1.6rem;
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        .scene-item h3 {
+            font-size: 1.05rem;
+            font-weight: 530;
+            margin-bottom: 0.5rem;
+        }
+
+        .scene-item p {
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-bottom: 0;
+        }
+
+        /* ── FAQ 摘要 ── */
+        .faq-block {
+            margin: 2.4rem 0 1.2rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #eaecee;
+            padding: 1rem 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 520;
+            margin-bottom: 0.2rem;
+            color: #111;
+        }
+
+        .faq-a {
+            color: #4b5563;
+            font-size: 0.95rem;
+        }
+
+        /* ── 页尾 ── */
+        .site-footer {
+            margin-top: 4rem;
+            padding: 2.8rem 0 3.6rem;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .site-footer a {
+            color: #4b5563;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: #d1d5db;
+        }
+
+        .site-footer a:hover {
+            color: #111;
+        }
+
+        /* ── 响应式 ── */
+        @media (max-width: 580px) {
+            .container {
+                padding: 0 18px;
+            }
+            .hero {
+                padding: 3rem 0 2rem;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            h2 {
+                font-size: 1.3rem;
+                padding-left: 0.8rem;
+            }
+            .card-note {
+                padding: 1.4rem 1.2rem;
+            }
+            .scene-grid {
+                gap: 1rem;
+            }
+            .scene-item {
+                flex: 1 1 100%;
+                padding: 1.2rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            body {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Hero 横幅 -->
+    <header class="hero">
+        <h1>百家乐</h1>
+        <p class="sub">规则·查询·延伸阅读</p>
+        <div class="divider"></div>
+    </header>
+
+    <!-- 第一篇：从日常查询说起 -->
+    <section>
+        <h2>从一次日常查询开始</h2>
+        <p>
+            很多人在接触「百家乐」这个名字时，往往是因为手边有一副牌、或者听到朋友提起某个玩法。
+            它并不是一个生僻词，但真要准确说出它的发牌顺序、补牌规则或者常见术语，大多数人需要一份能快速对照的说明。
+            这篇页面就是出于这样的出发点——把散落在各处的信息整理成一条清晰的线索，方便随时查阅。
+        </p>
+        <p>
+            无论你是第一次听到这个词，还是想核对某个细节，从 <a href="https://cnsite--baccarat.com">百家乐</a> 的基础结构开始了解，往往最直接。
+            不需要复杂的背景，只需要一份平实的介绍。
+        </p>
+    </section>
+
+    <!-- 卡片：对照式说明（补牌规则摘要） -->
+    <div class="card-note">
+        <span class="label">对照 · 补牌要点</span>
+        <p>
+            <strong>闲家</strong>：首两张牌点数 0–5 补牌，6–7 停牌，8–9 直接判定。<br>
+            <strong>庄家</strong>：补牌与否取决于闲家第三张（若有）以及庄家自身点数，规则稍细——这也是大多数人需要反复对照的部分。
+            把这两列规则并排放在手边，会省去很多翻找的时间。
+        </p>
+        <p style="margin-top: 0.8rem;">
+            更完整的补牌逻辑和牌值对照，可以在 <a href="https://cnsite--baccarat.com">百家乐</a> 的延伸页面里找到详细表格。
+        </p>
+    </div>
+
+    <!-- 第二篇：延伸阅读——不同场景下的信息需求 -->
+    <section>
+        <h2>延伸阅读：三个常见场景</h2>
+        <p>
+            不同的人查同一份信息，关注的点往往不一样。下面三种场景是我们在整理过程中最常遇到的，也许能帮你更快定位到自己需要的内容。
+        </p>
+
+        <div class="scene-grid">
+            <div class="scene-item">
+                <span class="emoji">📖</span>
+                <h3>规则新手</h3>
+                <p>只看牌值、补牌条件与庄闲判定。不需要额外背景，直接看流程图或对照表最顺手。</p>
+            </div>
+            <div class="scene-item">
+                <span class="emoji">🔎</span>
+                <h3>术语核对</h3>
+                <p>「天生牌」「长庄」「对子」…… 想快速确认某个词的定义或用法，适合按索引式页面查阅。</p>
+            </div>
+            <div class="scene-item">
+                <span class="emoji">📚</span>
+                <h3>背景延伸</h3>
+                <p>对历史、概率或文化渊源感兴趣，想找一些相对系统的介绍文章，而非碎片化说法。</p>
+            </div>
+        </div>
+        <p style="margin-top: 0.6rem;">
+            在 <a href="https://cnsite--baccarat.com">百家乐</a> 的专题页里，这三种视角都做了独立模块，你可以根据自己的需要直接跳转。
+        </p>
+    </section>
+
+    <!-- 第三篇：实际使用中的注意事项 -->
+    <section>
+        <h2>用前读一遍，用后放回书架</h2>
+        <p>
+            任何规则的整理都只是参考，尤其是涉及具体场合时，实际采用的版本可能存在细微差异（例如不同地区对补牌表的表述方式）。
+            页面里的内容基于最通用的版本编写，但如果你需要在特定环境下使用，建议再与当地的习惯说法做一次交叉对照。
+        </p>
+        <p>
+            这也是为什么我们在页面中保留了大量的对照表和注解——不是为了让你一次记住，而是当你需要核实时，能很快找到原文。
+            就像一本随手可翻的小册子，放在浏览器书签里也好。
+        </p>
+    </section>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-block">
+        <h2 style="border-left-color: #b0b8c2;">FAQ 摘要</h2>
+        <div class="faq-item">
+            <div class="faq-q">▸ 闲家补牌规则为什么比庄家简单？</div>
+            <div class="faq-a">因为庄家补牌需要参考闲家的第三张牌，而闲家只看自己前两张点数。这是规则设计上的不对称，也是很多人需要单独记忆的部分。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">▸ “8 和 9 是天生牌”是什么意思？</div>
+            <div class="faq-a">任何一方首两张牌点数和为 8 或 9 时，直接亮牌比较，不再补牌。这被称为“自然牌”或“天生牌”。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">▸ 在哪里可以找到完整的补牌流程图？</div>
+            <div class="faq-a">在 <a href="https://cnsite--baccarat.com">百家乐</a> 的规则分区里，有一张可打印的补牌决策图，适合下载后离线对照。</div>
+        </div>
+    </div>
+
+    <!-- 页尾 -->
+    <footer class="site-footer">
+        <p>
+            本站内容仅供信息参考与延伸阅读使用。<br>
+            如果需要更系统的框架，可以从 <a href="https://cnsite--baccarat.com">百家乐</a> 的专题页开始翻阅。
+        </p>
+        <p style="margin-top: 1.6rem; font-size: 0.8rem; color: #9ca3af;">
+            &copy; 2025 · 整理型说明页
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>

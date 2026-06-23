@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乐鱼 · 信息整合与延伸阅读</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f2f4f6;
+            color: #1e2a3a;
+            line-height: 1.6;
+            padding: 2rem 1.25rem;
+        }
+        .page {
+            max-width: 1024px;
+            margin: 0 auto;
+        }
+
+        /* hero */
+        .hero {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 3rem 2.5rem 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02), 0 1px 4px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e6eaef;
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #0f1b2b;
+            margin-bottom: 0.6rem;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            color: #3e4e62;
+            max-width: 640px;
+            margin-bottom: 1.8rem;
+        }
+        .hero .tagline {
+            display: inline-block;
+            background: #eef1f5;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: #2b4055;
+            border: 1px solid #dce2e9;
+            margin-bottom: 1.2rem;
+        }
+
+        /* 卡片通用 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 1.8rem 1.6rem 2rem;
+            border: 1px solid #e3e8ef;
+            box-shadow: 0 6px 12px -6px rgba(0, 0, 0, 0.04);
+            transition: box-shadow 0.15s;
+        }
+        .card:hover {
+            box-shadow: 0 12px 20px -10px rgba(0, 0, 0, 0.06);
+        }
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #0f1b2b;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .card p {
+            font-size: 0.95rem;
+            color: #3c4d61;
+        }
+        .card .meta {
+            font-size: 0.8rem;
+            color: #7a8b9c;
+            margin-top: 1rem;
+            border-top: 1px solid #edf0f4;
+            padding-top: 0.8rem;
+        }
+
+        /* 说明区 & FAQ 摘要 */
+        .section-block {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2rem 2.2rem 2.2rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid #e3e8ef;
+            box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.02);
+        }
+        .section-block h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #102233;
+            margin-bottom: 0.9rem;
+        }
+        .section-block p, .section-block li {
+            color: #304356;
+            font-size: 0.98rem;
+        }
+        .section-block ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 1rem 0 0.4rem;
+        }
+        .section-block li {
+            padding: 0.35rem 0 0.35rem 1.2rem;
+            position: relative;
+        }
+        .section-block li::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #6f7e91;
+            font-weight: 600;
+        }
+
+        .faq-item {
+            padding: 0.9rem 0;
+            border-bottom: 1px solid #edf1f6;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-item strong {
+            display: block;
+            font-weight: 500;
+            color: #11263a;
+            margin-bottom: 0.15rem;
+        }
+        .faq-item span {
+            color: #445a6e;
+            font-size: 0.95rem;
+        }
+
+        /* 底部链接 */
+        .footer-links {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.6rem 2rem;
+            border: 1px solid #e3e8ef;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem 1.5rem;
+        }
+        .footer-links small {
+            color: #788999;
+            font-size: 0.85rem;
+        }
+        .footer-links a {
+            color: #1f3a57;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.1s;
+        }
+        .footer-links a:hover {
+            border-bottom-color: #1f3a57;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            body { padding: 1.2rem 1rem; }
+            .hero { padding: 2rem 1.5rem; }
+            .hero h1 { font-size: 2rem; }
+            .section-block { padding: 1.5rem; }
+            .footer-links { flex-direction: column; text-align: center; }
+        }
+        @media (min-width: 800px) {
+            .hero p { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- hero -->
+    <div class="hero">
+        <div class="tagline">信息整合 · 对照延伸</div>
+        <h1>乐鱼 · 日常查询与延伸阅读</h1>
+        <p>从零散查询到结构化对照，围绕<a href="https://onlinem-leyu.com" style="color: #0b2b4a; text-decoration: underline; text-underline-offset: 2px;">乐鱼</a>聚合可追溯的资料片段，辅助信息检索与判断。不替代原始信源，仅做线索集合。</p>
+    </div>
+
+    <!-- 优势区：卡片 -->
+    <div class="card-grid">
+        <div class="card">
+            <h3>🔍 对照视角</h3>
+            <p>同一主题下不同来源的描述并置展示，减少单一片面判断。时间、范围、表述差异一目了然。</p>
+            <div class="meta">适用：资料比对 · 描述交叉</div>
+        </div>
+        <div class="card">
+            <h3>📎 延伸索引</h3>
+            <p>每则条目附带语境标签与关联话题，便于按需展开深度阅读，而非孤立条目。</p>
+            <div class="meta">适用：主题串联 · 后续探索</div>
+        </div>
+        <div class="card">
+            <h3>⚖️ 中性存档</h3>
+            <p>不添加主观评价，仅收录公开可查的描述与数据片段，保持克制与可验证性。</p>
+            <div class="meta">适用：事实核查 · 信息锚点</div>
+        </div>
+    </div>
+
+    <!-- 说明区：从日常查询切角 -->
+    <div class="section-block">
+        <h2>日常查询场景 · 信息切片</h2>
+        <p>面对需要快速了解背景或验证记忆中的细节时，大多数人会同时打开多个页面进行手动对照。<a href="https://onlinem-leyu.com" style="color: #0b2b4a; font-weight: 500;">乐鱼</a>尝试将这类过程中零散的摘录、备注与关联链接整理为可复用的短条目，以便在再次查询时节省重复筛选的时间。以下为几个常见切入角度：</p>
+        <ul>
+            <li><strong>时间线对照</strong> — 同一主题在不同月份/年份的记录侧重有何差异，可依标签快速定位。</li>
+            <li><strong>表述粒度</strong> — 概括性描述与具体细节之间如何转换，部分摘录保留原始措辞。</li>
+            <li><strong>跨主题关联</strong> — 看似独立的条目可能共享前提或结果，通过交叉索引发现隐含链条。</li>
+        </ul>
+        <p style="margin-top: 0.8rem; font-size: 0.93rem; color: #586d82;">每个条目均注明来源摘要或上下文，不保证完整覆盖，仅提供初步参照。建议对关键信息进行二次核实。</p>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="section-block">
+        <h2>常见疑问摘要</h2>
+        <div class="faq-item">
+            <strong>这些摘录来自哪里？</strong>
+            <span>主要基于公开可查阅的文本、报道、说明文档及用户整理的对照表，不包含未公开或私密内容。具体来源可在条目附注中查看。</span>
+        </div>
+        <div class="faq-item">
+            <strong>条目会定期更新吗？</strong>
+            <span>内容以静态快照为主，不承诺实时刷新。如需最新信息，建议结合原始渠道自行检索。页面展示的为近期整合版本。</span>
+        </div>
+        <div class="faq-item">
+            <strong>如何理解“延伸阅读”？</strong>
+            <span>每个条目后可能附有 1~3 个相关话题标签或外部参考方向，帮助用户按图索骥，但不保证链接长期有效。</span>
+        </div>
+    </div>
+
+    <!-- 底部链接区 -->
+    <div class="footer-links">
+        <div>
+            <a href="https://onlinem-leyu.com">乐鱼</a> · 信息聚合与延伸阅读
+        </div>
+        <small>内容仅供个人参考，不构成任何建议或声明 · 基于公开资料整理</small>
+    </div>
+
+</div>
+</body>
+</html>

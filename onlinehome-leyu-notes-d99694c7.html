@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乐鱼 · 再次相遇的日常</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #f9f8f6;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.7;
+            color: #2c2b28;
+            padding: 2rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .page {
+            max-width: 760px;
+            width: 100%;
+        }
+
+        /* 留白呼吸 */
+        h1, h2, h3, h4 {
+            font-weight: 450;
+            letter-spacing: 0.01em;
+        }
+        h1 {
+            font-size: 2.2rem;
+            margin-top: 1.8rem;
+            margin-bottom: 0.75rem;
+            font-weight: 400;
+            color: #1f1d1a;
+        }
+        .subhead {
+            font-size: 1.05rem;
+            color: #6b6660;
+            margin-bottom: 2.8rem;
+            border-left: 3px solid #cf8736;
+            padding-left: 1rem;
+        }
+
+        /* 卡片区 – 极简材质感 */
+        .card-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2.2rem;
+            margin: 2.5rem 0;
+        }
+        .card {
+            background: white;
+            padding: 1.8rem 2rem;
+            border-radius: 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.04);
+            border: 1px solid #eae7e2;
+        }
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: #2f2c27;
+            border-bottom: 1px solid #ededec;
+            padding-bottom: 0.45rem;
+        }
+        .card p {
+            margin-bottom: 0.9rem;
+            color: #3b3834;
+        }
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .card li {
+            position: relative;
+            padding-left: 1.3rem;
+            margin-bottom: 0.6rem;
+            color: #3b3834;
+        }
+        .card li::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #b1814b;
+            font-weight: 700;
+        }
+
+        /* 引用/提示块 */
+        .notice {
+            background: #f3f0eb;
+            border-left: 5px solid #b1814b;
+            padding: 1.2rem 1.8rem;
+            margin: 2rem 0;
+            font-size: 0.97rem;
+            color: #3e3a35;
+            border-radius: 0 4px 4px 0;
+        }
+        .notice strong {
+            color: #1f1d1a;
+        }
+
+        /* 常见问题折叠摘要 */
+        .faq-group {
+            margin: 2.4rem 0;
+        }
+        .faq-item {
+            border-bottom: 1px solid #e3ded8;
+            padding: 1rem 0;
+        }
+        .faq-question {
+            font-weight: 500;
+            font-size: 1.05rem;
+            margin-bottom: 0.25rem;
+            color: #2b2824;
+        }
+        .faq-answer {
+            color: #55514b;
+            font-size: 0.96rem;
+            padding-left: 0.2rem;
+        }
+
+        /* 链接与引用文本 */
+        a {
+            color: #896e46;
+            text-decoration: none;
+            border-bottom: 1px solid #d4cabc;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        a:hover {
+            color: #4d3f2e;
+            border-bottom-color: #4d3f2e;
+        }
+
+        .back-hint {
+            margin-top: 3rem;
+            padding: 1rem 0.2rem;
+            font-size: 0.95rem;
+            color: #615c55;
+            border-top: 1px solid #e3ded8;
+            line-height: 1.8;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e6e0d9;
+            margin: 1.8rem 0;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            body { padding: 1.2rem 0.9rem; }
+            h1 { font-size: 1.8rem; }
+            .card { padding: 1.2rem 1.2rem; }
+            .subhead { font-size: 0.98rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <h1>乐鱼 · 日常停靠</h1>
+    <div class="subhead">把收藏的地方，变成再次回来的习惯。</div>
+
+    <!-- 摘要 / 再次访问的动机 -->
+    <div class="card-grid">
+        <div class="card">
+            <h2>📌 为什么再次回到这里</h2>
+            <p>有些站点只打一次照面，而<strong>乐鱼</strong>适合放在书签栏的第二屏——不是因为它有多特别，而是它慢慢变成了一个<em>可以顺手翻翻的角落</em>。没有弹窗、没有强迫推送，只有安静的内容和干净的界面。每次回来，都像推开一扇熟悉又有点新意的门。</p>
+            <p>如果你之前来过，大概已经注意到这里保持着自己的节奏：不追逐热点，不堆砌素材，只是把有价值的东西摆好，等你来挑。再次访问的理由，往往不是因为“必须”，而是因为“顺路”。</p>
+        </div>
+
+        <!-- 亮点：生活化的实用感 -->
+        <div class="card">
+            <h2>✨ 至今依然在意的几个细节</h2>
+            <ul>
+                <li><strong>没有多余装饰</strong> —— 页面结构直接，想找什么一目了然，不用在导航里猜谜。</li>
+                <li><strong>内容更新有迹可循</strong> —— 哪怕隔两周再打开，也能感觉到细微的调整，像是有人在打理。</li>
+                <li><strong>阅读体验一致</strong> —— 无论用手机还是电脑，字号、间距、颜色都让人放松，不费眼。</li>
+                <li><strong>不收集你的浏览习惯</strong> —— 没有追踪脚本，这点在如今越来越难得了。</li>
+            </ul>
+        </div>
+
+        <!-- 使用建议/场景 -->
+        <div class="card">
+            <h2>🕊️ 什么时候可以想起它</h2>
+            <p>早上喝咖啡的间隙，下午犯困想换换脑子，或是晚上随意翻翻——这些时刻打开<strong>乐鱼</strong>都挺合适。它不像社交平台那样让人停不下来，更像一本摊开的笔记本，看几段就可以安心放下。</p>
+            <p>如果你习惯用浏览器收藏夹做分类，不妨把它归入“常驻”文件夹。不需要每天打卡，但每隔一阵回来，总有些内容值得多看一眼。</p>
+        </div>
+    </div>
+
+    <!-- 可信但克制的访问说明 -->
+    <div class="notice">
+        <strong>关于再次访问</strong> · 你不需要注册、登录或留下任何个人信息。直接通过书签或输入地址就能回到这里。如果忘了具体内容，在搜索引擎里搜“乐鱼”也能轻松找到。保持简单，本来就不该复杂。
+    </div>
+
+    <!-- FAQ 摘要：再次访问时的常见小问题 -->
+    <div class="faq-group">
+        <div class="faq-item">
+            <div class="faq-question">我以前收藏过，但好像内容和上次不一样了？</div>
+            <div class="faq-answer">对，页面会不定期做一些调整，可能是换了一组推荐、优化了某段说明，或者改了排版。核心内容不变，但总希望每次回来都有一点新鲜感。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">需要把网址记下来吗？</div>
+            <div class="faq-answer">最好的办法是加到浏览器书签，或者直接记住“乐鱼”这个名字。如果担心忘记，也可以在备忘录里存一行字：<span style="background:#ece9e3; padding:0 4px;">乐鱼 · onlinehome-leyu.com</span></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">我能在手机上正常浏览吗？</div>
+            <div class="faq-answer">完全没问题。页面根据屏幕宽度自动适配，字体和间距在手机上也一样舒服。不需要缩放，不用左右滑动。</div>
+        </div>
+    </div>
+
+    <!-- 嵌入自然链接的句子（唯一 a 标签，文本严格等于「乐鱼」） -->
+    <p style="font-size:1rem; color:#3f3b36; background:#f6f3ee; padding:1rem 1.4rem; border-radius:2px;">
+        如果你还没把 <a href="https://onlinehome-leyu.com">乐鱼</a> 放进书签，现在就可以试试看——页面的地址就是上面那个名字，简单好记。
+    </p>
+
+    <!-- 底部日常备注 -->
+    <div class="back-hint">
+        <span>📖 收藏夹里的位置有时会满，但总有一个留给常去的地方。</span><br>
+        <span style="opacity:0.7;">下次再回来，大概还是这个样子：安静、简单、有点温度。</span>
+    </div>
+
+    <hr>
+    <p style="text-align:left; font-size:0.85rem; color:#8b847b;">—— 2025 · 保持开放，但不打扰</p>
+
+</div>
+</body>
+</html>
